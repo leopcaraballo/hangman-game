@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahorcado | Inteligencia Emocional 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Juego Educativo</p>
+        <h1>Inteligencia Emocional 360</h1>
+        <p class="hero-copy">
+          Descubre emociones, habilidades de autoconocimiento y conceptos de
+          bienestar mientras completas el ahorcado.
+        </p>
+        <div class="stats-grid" id="stats-grid">
+          <article class="stat-card">
+            <span>Dificultad</span>
+            <strong id="difficulty-label">Normal</strong>
+          </article>
+          <article class="stat-card">
+            <span>Categoria</span>
+            <strong id="category-label">Todas las categorias</strong>
+          </article>
+          <article class="stat-card">
+            <span>Intentos restantes</span>
+            <strong id="remaining-attempts">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Temporizador</span>
+            <strong id="timer-display">00:00</strong>
+          </article>
+          <article class="stat-card">
+            <span>Racha actual</span>
+            <strong id="streak-display">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Puntaje</span>
+            <strong id="score-display">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Mejor racha</span>
+            <strong id="best-streak">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Victorias</span>
+            <strong id="total-wins">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Derrotas</span>
+            <strong id="total-losses">0</strong>
+          </article>
+          <article class="stat-card stat-card-wide">
+            <span>Letras fallidas</span>
+            <strong id="wrong-letters">Ninguna</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="game-panel">
+        <header class="game-toolbar">
+          <div>
+            <p class="section-label">Adivina la palabra</p>
+            <h2 id="game-status-title">Nuevo reto</h2>
+          </div>
+
+          <div class="toolbar-actions">
+            <label class="difficulty-picker" for="difficulty-select">
+              <span>Dificultad</span>
+              <select id="difficulty-select">
+                <option value="easy">Facil</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Dificil</option>
+              </select>
+            </label>
+            <label class="difficulty-picker" for="category-select">
+              <span>Categoria pedagogica</span>
+              <select id="category-select">
+                <option value="all" selected>Todas las categorias</option>
+              </select>
+            </label>
+            <button
+              id="audio-toggle-button"
+              class="secondary-button"
+              type="button"
+            >
+              Audio activado
+            </button>
+            <button id="restart-button" class="primary-button" type="button">
+              Reiniciar
+            </button>
+          </div>
+        </header>
+
+        <div class="board-grid">
+          <div class="canvas-card">
+            <canvas
+              id="hangman-canvas"
+              width="320"
+              height="260"
+              aria-label="Dibujo del ahorcado"
+            ></canvas>
+          </div>
+
+          <aside class="clue-card">
+            <p class="section-label">Pista</p>
+            <p id="clue-text">La pista aparecera aqui.</p>
+            <div class="badge-row">
+              <span class="info-badge"
+                >Nivel: <strong id="level-label">-</strong></span
+              >
+              <span class="info-badge" id="progress-summary">
+                Victorias 0 de 0 partidas.
+              </span>
+            </div>
+            <div class="feedback-chip" id="feedback-chip">
+              Presiona una letra para empezar.
+            </div>
+          </aside>
+        </div>
+
+        <section class="word-card" aria-live="polite">
+          <p class="section-label">Palabra</p>
+          <div id="word-display" class="word-display"></div>
+        </section>
+
+        <section class="keyboard-card">
+          <p class="section-label">Teclado</p>
+          <div
+            id="keyboard"
+            class="keyboard-grid"
+            role="group"
+            aria-label="Teclado virtual"
+          ></div>
+        </section>
+      </section>
+    </main>
+
+    <div
+      class="result-overlay hidden"
+      id="result-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="result-title"
+    >
+      <div class="result-card">
+        <p class="eyebrow">Resultado</p>
+        <h3 id="result-title">Juego terminado</h3>
+        <p id="result-message"></p>
+        <button id="play-again-button" class="primary-button" type="button">
+          Jugar de nuevo
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
